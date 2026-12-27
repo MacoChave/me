@@ -1,5 +1,5 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import './FlipCard.css';
 
 /**
@@ -15,30 +15,41 @@ export type FlipCardProps = {
 };
 
 const FlipCard: React.FC<FlipCardProps> = ({ title, description, images }) => {
+	const [flipped, setFlipped] = useState(false);
+
+	// Touch screens flip on tap; with a mouse, hover already does it
+	const handleClick = () => {
+		if (!window.matchMedia('(hover: hover)').matches) setFlipped(!flipped);
+	};
+
 	return (
-		<div className='w-80 bg-surface-light dark:bg-surface-dark text-text-light dark:text-text-dark rounded-lg shadow-lg overflow-hidden p-8 group  '>
-			<div className='relative flip-card'>
-				<div className='flex flex-wrap place-content-center place-items-center gap-8 flip-card__front'>
+		<div
+			className={`flip-card w-80 text-text-light dark:text-text-dark${flipped ? ' flip-card--flipped' : ''}`}
+			tabIndex={0}
+			onClick={handleClick}>
+			<div className='flip-card__inner'>
+				<div className='flip-card__face bg-surface-light dark:bg-surface-dark'>
 					<h2 className='text-xl font-bold'>{title}</h2>
-					<p className='mt-2 text-textSecondary-light dark:text-text-dark'>
+					<p className='text-textSecondary-light dark:text-text-dark'>
 						{description}
 					</p>
 				</div>
-				<div className='absolute top-0 w-fit h-fit flex flex-wrap place-content-center place-items-center gap-8 flip-card__back'>
+				<div className='flip-card__face flip-card__back bg-surface-light dark:bg-surface-dark'>
 					<h3 className='text-lg font-semibold text-textSecondary-light dark:text-text-dark'>
 						{title}
 					</h3>
 					<div className='grid grid-cols-3 gap-4'>
 						{images.map(({ name, url }, index) => (
 							<div
-								className='relative group tooltip__container'
-								key={index}>
+								className='flip-card__icon'
+								style={{ '--i': index } as React.CSSProperties}
+								key={name}>
 								<img
 									src={url}
 									alt={`Image ${name}`}
 									className='h-12 object-cover rounded-md'
 								/>
-								<span className='tooltip__text absolute inset bg-primary text-lightGray rounded-lg p-2 z-10 opacity-0 invisible transition-opacity duration-500 group-hover:opacity-100'>
+								<span className='flip-card__tooltip bg-primary text-white rounded-lg px-2 py-1 text-sm'>
 									{name}
 								</span>
 							</div>

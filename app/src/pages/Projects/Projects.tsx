@@ -33,7 +33,7 @@ const Projects: React.FC<ProjectsProps> = ({}) => {
 			{/* MEUT - Sistema para seguimiento y aprobación del proceso de tesis para la facultad de ciencias jurídicas y sociales de la universidad de san carlos de guatemala*/}
 			<FlipCard
 				title='Módulo de Estaciones de la Unidad de Tesis'
-				description='MEUT is a system designed to manage, monitor and aprove the thesis process for the Faculty of Legal and Social Sciences at the University of San Carlos of Guatemala. This system ensures efficient tracking, enhances communication and streamlines the stages of the graduation process.'
+				description='MEUT is a system designed to manage, monitor and approve the thesis process for the Faculty of Legal and Social Sciences at the University of San Carlos of Guatemala. This system ensures efficient tracking, enhances communication and streamlines the stages of the graduation process.'
 				images={[
 					{
 						name: 'React',
@@ -90,10 +90,10 @@ const Projects: React.FC<ProjectsProps> = ({}) => {
 					},
 				]}
 			/>
-			{/* DESICION- Aplicación en Android para tomar una desición en base a un listado de opciones precargadas o personalizadas para el momento */}
+			{/* DECISION - Aplicación en Android para tomar una decisión en base a un listado de opciones precargadas o personalizadas para el momento */}
 			<FlipCard
-				title='Desicion APP'
-				description='Desicion is an Android application designed to help users make quick and effective decisions. It allows chosing from a list of preloaded options or creating custom options tailored to the moment.'
+				title='Decision APP'
+				description='Decision is an Android application designed to help users make quick and effective decisions. It allows choosing from a list of preloaded options or creating custom options tailored to the moment.'
 				images={[
 					{
 						name: 'Android',

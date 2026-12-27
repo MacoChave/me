@@ -10,11 +10,10 @@ const AboutMe: React.FC<AboutMeProps> = ({}) => {
 	return (
 		<div className='aboutme__container'>
 			<p>
-				I'm a student nearing graduation in System and Computer Science
-				Engineering from Guatemala
+				I'm a Systems and Computer Science Engineering graduate from Guatemala
 			</p>
 			<p>
-				I enjoy designing graphical interfaes, developing applications,
+				I enjoy designing graphical interfaces, developing applications,
 				playing video games and learning new technologies in my free
 				time
 			</p>
