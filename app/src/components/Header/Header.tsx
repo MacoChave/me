@@ -20,7 +20,7 @@ const Header: React.FC<HeaderProps> = ({}) => {
 				<p>Marco Chávez</p>
 			</div>
 			<div className='flex flex-row gap-2 place-content-center place-items-start'>
-				<p>¡Hello! I knowledge</p>
+				<p>¡Hello! I know</p>
 				<div className='h-8 overflow-hidden'>
 					<ul className='pt-8 vcarrousel__container text-start'>
 						<li className='vcarrousel__item'>Frontend</li>
