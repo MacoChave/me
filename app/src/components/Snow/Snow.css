@@ -1,0 +1,30 @@
+.snow {
+	position: fixed;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 50;
+}
+
+.snow__flake {
+	position: absolute;
+	top: -2em;
+	color: #7fb2e5;
+	animation: snow-fall linear infinite;
+}
+
+.dark .snow__flake {
+	color: #ffffff;
+}
+
+@keyframes snow-fall {
+	to {
+		transform: translate(3rem, calc(100vh + 3em)) rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.snow {
+		display: none;
+	}
+}

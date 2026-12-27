@@ -9,6 +9,7 @@ import { Knowledges } from './pages/Knowledges';
 import { Projects } from './pages/Projects';
 import { Grades } from './pages/Grades';
 import { Button } from './components/Button';
+import { Snow } from './components/Snow';
 
 const THEME_KEY = 'theme';
 
@@ -41,6 +42,7 @@ function App() {
 
 	return (
 		<div className='min-h-screen flex flex-col bg-footer-light dark:bg-footer-dark'>
+			<Snow />
 			<Button
 				label={darkMode ? 'Light' : 'Dark'}
 				className='fixed top-4 right-4'
