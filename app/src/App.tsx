@@ -9,11 +9,29 @@ import { Knowledges } from './pages/Knowledges';
 import { Projects } from './pages/Projects';
 import { Button } from './components/Button';
 
+const THEME_KEY = 'theme';
+
+// Saved choice first, system preference otherwise
+const getInitialDarkMode = () => {
+	try {
+		const saved = localStorage.getItem(THEME_KEY);
+		if (saved) return saved === 'dark';
+	} catch {
+		// Storage unavailable: fall back to the system preference
+	}
+	return window.matchMedia('(prefers-color-scheme: dark)').matches;
+};
+
 function App() {
-	const [darkMode, setDarkMode] = useState(false);
+	const [darkMode, setDarkMode] = useState(getInitialDarkMode);
 
 	const handleMode = () => {
 		setDarkMode(!darkMode);
+		try {
+			localStorage.setItem(THEME_KEY, darkMode ? 'light' : 'dark');
+		} catch {
+			// Storage unavailable: the choice lasts until the page is closed
+		}
 	};
 
 	useEffect(() => {
