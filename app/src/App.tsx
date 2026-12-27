@@ -7,6 +7,7 @@ import { SectionLayout } from './layouts/SectionLayout';
 import { AboutMe } from './pages/AboutMe';
 import { Knowledges } from './pages/Knowledges';
 import { Projects } from './pages/Projects';
+import { Grades } from './pages/Grades';
 import { Button } from './components/Button';
 
 const THEME_KEY = 'theme';
@@ -51,6 +52,9 @@ function App() {
 			<MainLayout>
 				<SectionLayout title='About me'>
 					<AboutMe />
+				</SectionLayout>
+				<SectionLayout title='Education'>
+					<Grades />
 				</SectionLayout>
 				<SectionLayout title='Knowledges'>
 					<Knowledges />
